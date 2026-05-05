@@ -1,16 +1,25 @@
 package org.example;
 
 public class Main {
-    public static void main(String[] args) { //args never used
-        int slot = 7;
+    static char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+    };
 
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+    public static void main(String[] args) {
+        int row = 1, col = 1;
+        System.out.println(isValidMove(row, col));
     }
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
-    }
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
+
+    static boolean isValidMove(int row, int col) {
+
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+        if (board[row][col] != '-') {
+            return false;
+        }
+        return true;
     }
 }
