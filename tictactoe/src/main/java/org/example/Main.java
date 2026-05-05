@@ -1,25 +1,22 @@
 package org.example;
 
 public class Main {
-    static char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-    };
+    static char[][] board = new char[3][3];
 
-    public static void main(String[] args) {
-        int row = 1, col = 1;
-        System.out.println(isValidMove(row, col));
+    static void main(String[] args) {
+
+        // Initialize board
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                board[r][c] = '-';
+            }
+        }
+
+        placeMove(1, 1, 'X');
+        System.out.println(board[1][1]);
     }
 
-    static boolean isValidMove(int row, int col) {
-
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-        if (board[row][col] != '-') {
-            return false;
-        }
-        return true;
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
