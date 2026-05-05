@@ -1,21 +1,16 @@
 package org.example;
 
-import java.util.Scanner;
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) { //args never used
+        int slot = 7;
 
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
-
-    /**
-     * Reads an integer slot value from the user.
-     */
-    static int getUserSlot() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a slot number (1-9): ");
-
-        int slot = sc.nextInt();
-        return slot;
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
